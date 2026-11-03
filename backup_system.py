@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 import uuid
 from logger import setup_logger
 
-# Инициализация логгера из отдельного модуля
+# Инициализация логгера из отдельного модуля (Часть 4)
 logger = setup_logger()
 
 
