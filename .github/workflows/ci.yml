@@ -31,24 +31,20 @@ jobs:
 
       - name: Smoke Test
         run: |
-          sleep 2 # Даем серверу время запуститься
           curl -f http://localhost:8080/health || exit 1
 
       - name: Check Prometheus API
         run: |
-          # Проверяем, отвечает ли Prometheus
-          curl -f "http://localhost:9090/api/v1/query?query=up" || echo "Prometheus не доступен из облака GitHub (это нормально для лабы)"
+          curl -f "http://localhost:9090/api/v1/query?query=up" || echo "Prometheus не доступен из облака GitHub"
           
       - name: Check if targets are UP (Fail if up = 0)
         run: |
           python -c "
           import urllib.request, json, sys
           try:
-              # Запрос к API Prometheus
               response = urllib.request.urlopen('http://localhost:9090/api/v1/query?query=up')
               data = json.loads(response.read().decode())
               
-              # Проверка: если хотя бы одна цель упала (up == 0), роняем пайплайн
               for result in data['data']['result']:
                   if result['value'][1] != '1':
                       print(f'ALERT: Target {result[\"metric\"].get(\"instance\")} is DOWN!')
